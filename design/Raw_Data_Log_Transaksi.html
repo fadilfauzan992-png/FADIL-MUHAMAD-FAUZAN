@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary-fixed-variant": "#004c6e", "outline-variant": "#c4c5d5", "on-tertiary": "#ffffff", "background": "#f8f9ff", "tertiary": "#003d27", "on-secondary-fixed": "#001e2f", "on-surface-variant": "#444653", "on-primary": "#ffffff", "on-tertiary-fixed": "#002113", "on-primary-fixed-variant": "#173bab", "on-error-container": "#93000a", "inverse-on-surface": "#eaf1ff", "secondary-fixed-dim": "#89ceff", "on-primary-container": "#a8b8ff", "surface-tint": "#3755c3", "primary-container": "#1e40af", "secondary-fixed": "#c9e6ff", "error-container": "#ffdad6", "tertiary-fixed-dim": "#4edea3", "error": "#ba1a1a", "surface-container-highest": "#d3e4fe", "on-tertiary-fixed-variant": "#005236", "secondary-container": "#39b8fd", "on-tertiary-container": "#3fd298", "on-secondary": "#ffffff", "primary": "#00288e", "inverse-primary": "#b8c4ff", "secondary": "#006591", "primary-fixed": "#dde1ff", "on-error": "#ffffff", "tertiary-container": "#00563a", "surface-dim": "#cbdbf5", "primary-fixed-dim": "#b8c4ff", "outline": "#757684", "tertiary-fixed": "#6ffbbe", "on-surface": "#0b1c30", "on-secondary-container": "#004666", "surface-container-lowest": "#ffffff", "surface-bright": "#f8f9ff", "surface-variant": "#d3e4fe", "on-background": "#0b1c30", "on-primary-fixed": "#001453", "inverse-surface": "#213145", "surface-container-low": "#eff4ff", "surface-container": "#e5eeff", "surface-container-high": "#dce9ff", "surface": "#f8f9ff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin-desktop": "2rem", "space-xl": "2rem", "space-md": "1rem", "margin": "1rem", "gutter": "1rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "gutter-desktop": "1.5rem", "space-sm": "0.5rem" }, "fontFamily": { "headline-xl-mobile": ["Plus Jakarta Sans"], "label-sm": ["Inter"], "label-md": ["Inter"], "body-sm": ["Inter"], "headline-lg": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "headline-xl": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "label-lg": ["Inter"], "body-md": ["Inter"], "headline-sm": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"] }, "fontSize": { "headline-xl-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }], "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400" }], "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "headline-lg-mobile": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0", "fontWeight": "400" }], "headline-sm": ["16px", { "lineHeight": "22px", "letterSpacing": "0", "fontWeight": "600" }], "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-gutter flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="Logo SewaLaptop Kampus" class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrBqWB5Qp5t10mQ53jvAw7Jb1W-NNVhVQwgviGKWCGZqw4jUJr4HzJA7VihfDBzg2tlW5SnrXy1950oD14R_o7RsiPE40SE7wtqGr21Ojgoqs9ungYGbE6Di-hGMA8X5isu8lHBM3h5BPZ7G1SaJz0MvUqBXmEDTwLao0DAUBLnr4kqoENOP4bxtHiWn0pdlh45ycKIt8ECh9e4piI2uS9K9lsgWG1FY4qWbWeKCb9PJCw"/><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-primary leading-tight truncate">EduRent Laptop</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">Unit Layanan TIK Kampus</span></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><button aria-label="Notifikasi Kampus" class="relative w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary transition-colors focus:outline-none"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><div class="flex items-center justify-center w-11 h-11"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_1px_4px_rgba(0,0,0,0.08)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1Ygxg8yZ-ciBQCWZGet0BTxxABQUFVrNCipnd0RdX5cdbpbBfcAvk3vZiQYixJ59aDkd-EmkskApxuSbGWu6C3hhGTb25MCbRJ-yqwfHdYvu6gilRSjTEwrjKkSd5YtzCtXDBJ2LzxbtoBCg1dXmqZi9lGEguXGllAQL3msIU8H6bSrD4vSVtGIvmt0ml1tNhGycQLzfjyYsxXarenC7qTgUhQ3bxYjH8hxY7aHYX"/></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Context & Live Status Header -->
+<section class="px-gutter pt-space-md pb-space-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold">Audit Trail &amp; Keamanan</span>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-container/15 text-tertiary">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-sm text-label-sm font-semibold tracking-wide">Live Syncing</span>
+</div>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Log Transaksi Real-time</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Riwayat peristiwa sistem, peminjaman fisik, serah-terima unit, dan rekonsiliasi denda otomatis.</p>
+</section>
+<!-- Interactive Controls: Filter, Date, Export -->
+<section class="px-gutter py-space-sm flex flex-col gap-space-sm">
+<!-- Quick Search bar for TRX / Asset -->
+<div class="relative w-full">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full h-11 pl-10 pr-10 rounded-xl bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body-sm text-body-sm focus:outline-none focus:bg-surface-container-lowest focus:shadow-sm transition-all" id="quickSearchInput" placeholder="Cari ID Transaksi, NIM, atau ID Aset..." type="text"/>
+<button class="absolute inset-y-0 right-0 pr-3 flex items-center text-on-surface-variant hover:text-primary transition-colors" title="Scan Barcode / QR">
+<span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+</button>
+</div>
+<!-- Date selector & Event Filter Pills -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-1 no-scrollbar">
+<!-- Date Picker Button -->
+<button class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container text-on-surface whitespace-nowrap active:scale-95 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-primary">calendar_today</span>
+<span class="font-label-md text-label-md">Hari ini (24 Okt 2024)</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">expand_more</span>
+</button>
+<!-- Event Filter Trigger -->
+<div class="relative inline-block">
+<select class="appearance-none pl-3 pr-8 py-2 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md shadow-sm focus:outline-none cursor-pointer" id="eventFilterSelect">
+<option value="all">Semua Event</option>
+<option value="checkout">Check-out (Pinjam)</option>
+<option value="checkin">Check-in (Kembali)</option>
+<option value="penalty">Denda Terbit</option>
+<option value="rfid">Audit / RFID Scan</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2 top-2.5 text-[16px] text-on-surface-variant">arrow_drop_down</span>
+</div>
+<!-- Export Action Dropdown / Button -->
+<div class="flex items-center gap-1 ml-auto">
+<button class="flex items-center justify-center w-9 h-9 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors shadow-sm active:scale-90" id="exportCsvBtn" title="Unduh CSV">
+<span class="material-symbols-outlined text-[18px]">table_view</span>
+</button>
+<button class="flex items-center justify-center w-9 h-9 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors shadow-sm active:scale-90" id="exportExcelBtn" title="Unduh Excel">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+</button>
+</div>
+</div>
+<!-- Data Counter Pill Banner -->
+<div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-surface-container-low shadow-sm">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-label-md text-label-md text-on-surface">Total Transaksi Hari Ini</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md font-bold">42 Peristiwa</span>
+</div>
+</section>
+<!-- Live Stream Timeline Container -->
+<section class="px-gutter pt-space-xs pb-space-lg flex flex-col gap-space-sm" id="logStreamList">
+<!-- Log Item 1: CHECK-OUT / PINJAM -->
+<article class="log-card flex flex-col rounded-xl bg-surface-container-lowest shadow-sm p-4 relative overflow-hidden transition-all active:bg-surface-container-low" data-event-type="checkout">
+<!-- Accent Left Glow -->
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary-container"></div>
+<!-- Header Row: ID, Time, Badge -->
+<div class="flex items-start justify-between gap-2 mb-2.5">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm font-bold text-primary tracking-wide">#EVT-9842</span>
+<span class="text-outline-variant font-label-sm">•</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 14:32 WIB
+          </span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">file_upload</span> CHECK-OUT
+        </span>
+</div>
+<!-- Main Subject: Asset & TRX -->
+<div class="flex items-center gap-3 mb-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[26px]">laptop_mac</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">ASUS Vivobook 14</h2>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">#LAP-042</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-mono mt-0.5 truncate">TRX-20241024-0019</span>
+</div>
+</div>
+<!-- Detail Attribute Rows -->
+<div class="rounded-lg bg-surface-container-low p-3 flex flex-col gap-2">
+<div class="flex items-start justify-between gap-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">person</span> Peminjam
+          </span>
+<div class="text-right">
+<span class="font-label-md text-label-md text-on-surface block font-semibold">Fauzan Hilmi</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">NIM 2110512019 • Fasilkom</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-2 pt-1.5 border-t border-transparent">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">badge</span> Petugas TIK
+          </span>
+<span class="font-label-md text-label-md text-on-surface">Bagus A. (Staff #TIK-04)</span>
+</div>
+<div class="flex items-start justify-between gap-2 pt-1.5 border-t border-transparent">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">checklist</span> Kondisi
+          </span>
+<span class="font-body-sm text-body-sm text-on-surface text-right font-medium">Mulus, Charger + Tas, Bat 100%</span>
+</div>
+</div>
+</article>
+<!-- Log Item 2: CHECK-IN / KEMBALI -->
+<article class="log-card flex flex-col rounded-xl bg-surface-container-lowest shadow-sm p-4 relative overflow-hidden transition-all active:bg-surface-container-low" data-event-type="checkin">
+<!-- Accent Left Glow -->
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-tertiary-fixed-dim"></div>
+<!-- Header Row: ID, Time, Badge -->
+<div class="flex items-start justify-between gap-2 mb-2.5">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm font-bold text-tertiary tracking-wide">#EVT-9841</span>
+<span class="text-outline-variant font-label-sm">•</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 13:15 WIB
+          </span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">file_download</span> CHECK-IN
+        </span>
+</div>
+<!-- Main Subject: Asset & TRX -->
+<div class="flex items-center gap-3 mb-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-tertiary flex-shrink-0">
+<span class="material-symbols-outlined text-[26px]">laptop_chromebook</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Lenovo ThinkPad E14</h2>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">#LAP-009</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-mono mt-0.5 truncate">TRX-20241023-0082</span>
+</div>
+</div>
+<!-- Detail Attribute Rows -->
+<div class="rounded-lg bg-surface-container-low p-3 flex flex-col gap-2">
+<div class="flex items-start justify-between gap-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">person</span> Peminjam
+          </span>
+<div class="text-right">
+<span class="font-label-md text-label-md text-on-surface block font-semibold">Nadia Putri</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">NIM 2010611044 • FEB</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-2 pt-1.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">timer</span> Status Waktu
+          </span>
+<span class="font-label-md text-label-md text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">verified</span> 24 Jam (Tepat Waktu)
+          </span>
+</div>
+<div class="flex items-center justify-between gap-2 pt-1.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">payments</span> Total Denda
+          </span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Rp 0</span>
+</div>
+<div class="flex items-center justify-between gap-2 pt-1.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">task_alt</span> Kondisi Unit
+          </span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Normal, Tanpa Kerusakan</span>
+</div>
+</div>
+</article>
+<!-- Log Item 3: DENDA TERBIT -->
+<article class="log-card flex flex-col rounded-xl bg-surface-container-lowest shadow-sm p-4 relative overflow-hidden transition-all active:bg-surface-container-low" data-event-type="penalty">
+<!-- Accent Left Glow -->
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-error"></div>
+<!-- Header Row: ID, Time, Badge -->
+<div class="flex items-start justify-between gap-2 mb-2.5">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm font-bold text-error tracking-wide">#EVT-9840</span>
+<span class="text-outline-variant font-label-sm">•</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 11:45 WIB
+          </span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span> DENDA TERBIT
+        </span>
+</div>
+<!-- Main Subject: Asset & TRX -->
+<div class="flex items-center gap-3 mb-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-error flex-shrink-0">
+<span class="material-symbols-outlined text-[26px]">laptop_windows</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">HP Pavilion Aero 13</h2>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">#LAP-067</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-mono mt-0.5 truncate">TRX-20241022-0051</span>
+</div>
+</div>
+<!-- Detail Attribute Rows -->
+<div class="rounded-lg bg-surface-container-low p-3 flex flex-col gap-2">
+<div class="flex items-start justify-between gap-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">person</span> Peminjam
+          </span>
+<div class="text-right">
+<span class="font-label-md text-label-md text-on-surface block font-semibold">Reza Kurnia</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Fakultas Kedokteran</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-2 pt-1.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-error">hourglass_bottom</span> Keterlambatan
+          </span>
+<span class="font-label-md text-label-md text-error font-semibold">3 Jam 15 Menit</span>
+</div>
+<div class="flex items-center justify-between gap-2 pt-1.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">receipt</span> Nominal Denda
+          </span>
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md text-on-surface font-bold">Rp 35.000</span>
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm">QRIS Pending</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Log Item 4: RFID SCAN / CHECKPOINT -->
+<article class="log-card flex flex-col rounded-xl bg-surface-container-lowest shadow-sm p-4 relative overflow-hidden transition-all active:bg-surface-container-low" data-event-type="rfid">
+<!-- Accent Left Glow -->
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-outline"></div>
+<!-- Header Row: ID, Time, Badge -->
+<div class="flex items-start justify-between gap-2 mb-2.5">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm font-bold text-on-surface-variant tracking-wide">#EVT-9839</span>
+<span class="text-outline-variant font-label-sm">•</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 09:10 WIB
+          </span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">sensors</span> RFID CHECKPOINT
+        </span>
+</div>
+<!-- Main Subject: Asset & Location -->
+<div class="flex items-center gap-3 mb-2">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-on-surface flex-shrink-0">
+<span class="material-symbols-outlined text-[26px]">devices_other</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Acer Swift 3</h2>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">#LAP-021</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-secondary">meeting_room</span> Gateway Gerbang Lab TIK
+          </span>
+</div>
+</div>
+<!-- Secondary Info -->
+<div class="rounded-lg bg-surface-container-low p-2.5 flex items-center justify-between text-body-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sensor Telemetri Antenna B</span>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">cloud_download</span> Signal Good (-54dBm)
+        </span>
+</div>
+</article>
+</section>
+<!-- Pull-to-refresh Helper & Stream Pagination Indicator -->
+<div class="px-gutter pb-space-lg flex flex-col items-center justify-center gap-2 text-center">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px] animate-bounce">arrow_downward</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Menampilkan 20 log transaksi terbaru. Tarik ke bawah untuk refresh.</p>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<button class="px-4 py-2 rounded-xl bg-surface-container text-primary font-label-md text-label-md font-semibold hover:bg-surface-container-high active:scale-95 transition-all shadow-sm">
+        Muat Log Lebih Awal
+      </button>
+</div>
+</div>
+<!-- Interactive JavaScript for Live Filter and Search -->
+<script>
+    (function initRawDataStream() {
+      const searchInput = document.getElementById('quickSearchInput');
+      const filterSelect = document.getElementById('eventFilterSelect');
+      const logCards = document.querySelectorAll('.log-card');
+
+      function filterLogs() {
+        const query = (searchInput?.value || '').toLowerCase().trim();
+        const selectedType = filterSelect?.value || 'all';
+
+        logCards.forEach(card => {
+          const text = card.textContent.toLowerCase();
+          const cardType = card.getAttribute('data-event-type');
+
+          const matchesQuery = query === '' || text.includes(query);
+          const matchesType = selectedType === 'all' || cardType === selectedType;
+
+          if (matchesQuery && matchesType) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', filterLogs);
+      }
+      if (filterSelect) {
+        filterSelect.addEventListener('change', filterLogs);
+      }
+
+      const csvBtn = document.getElementById('exportCsvBtn');
+      const excelBtn = document.getElementById('exportExcelBtn');
+
+      if (csvBtn) {
+        csvBtn.addEventListener('click', () => {
+          alert('Mengunduh Log Transaksi (Format .CSV)...');
+        });
+      }
+      if (excelBtn) {
+        excelBtn.addEventListener('click', () => {
+          alert('Mempersiapkan Rekapitulasi Excel (.XLSX)...');
+        });
+      }
+    })();
+  </script>
+</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.05)]" data-active-classes="text-primary font-label-md"><div class="flex items-center justify-around h-16 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[64px] h-12 gap-0.5 text-on-surface-variant hover:text-primary transition-all duration-200" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[24px]">dashboard</span><span class="font-label-sm text-label-sm leading-none">Dashboard</span></a><a class="flex flex-col items-center justify-center min-w-[64px] h-12 gap-0.5 text-on-surface-variant hover:text-primary transition-all duration-200" data-path="master-data" href="#"><span class="material-symbols-outlined text-[24px]">folder_data</span><span class="font-label-sm text-label-sm leading-none">Master Data</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[64px] h-12 gap-0.5 transition-all duration-200 text-primary font-label-md" data-path="raw-data" href="#"><span class="material-symbols-outlined text-[24px]">receipt_long</span><span class="font-label-sm text-label-sm leading-none">Raw Data</span></a><a class="flex flex-col items-center justify-center min-w-[64px] h-12 gap-0.5 text-on-surface-variant hover:text-primary transition-all duration-200" data-path="laporan" href="#"><span class="material-symbols-outlined text-[24px]">analytics</span><span class="font-label-sm text-label-sm leading-none">Laporan</span></a></div></nav></body></html>

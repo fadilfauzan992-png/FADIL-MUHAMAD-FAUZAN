@@ -1,0 +1,6 @@
+{
+  "name": "EduRent Laptop — Unit Layanan TIK Kampus",
+  "description": "Sistem manajemen penyewaan, inventaris perangkat keras, log transaksi real-time, dan analitik peminjaman laptop Unit Layanan TIK Kampus.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

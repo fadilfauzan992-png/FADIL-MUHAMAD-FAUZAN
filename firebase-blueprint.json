@@ -1,0 +1,172 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Staff TIK profile and workspace sync metadata",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["staff"] },
+        "shift": { "type": "string", "maxLength": 80 },
+        "seeded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "shift", "seeded", "createdAt", "updatedAt"]
+    },
+    "LaptopAsset": {
+      "title": "LaptopAsset",
+      "description": "Campus laptop hardware unit in Master Data inventory",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "assetCode": { "type": "string", "maxLength": 24, "pattern": "^#LAP-[0-9]{3,5}$" },
+        "model": { "type": "string", "maxLength": 120 },
+        "series": { "type": "string", "maxLength": 80 },
+        "location": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 60 },
+        "specs": { "type": "array", "description": "Up to 6 short spec labels" },
+        "status": { "type": "string", "enum": ["tersedia", "dipinjam", "maintenance"] },
+        "conditionLabel": { "type": "string", "maxLength": 120 },
+        "batteryHealth": { "type": "number" },
+        "borrowerName": { "type": "string", "maxLength": 100 },
+        "borrowerNim": { "type": "string", "maxLength": 40 },
+        "borrowerFaculty": { "type": "string", "maxLength": 80 },
+        "borrowDuration": { "type": "string", "maxLength": 40 },
+        "dueDateText": { "type": "string", "maxLength": 60 },
+        "maintenanceNote": { "type": "string", "maxLength": 280 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "assetCode",
+        "model",
+        "series",
+        "location",
+        "category",
+        "specs",
+        "status",
+        "conditionLabel",
+        "batteryHealth",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Borrower": {
+      "title": "Borrower",
+      "description": "Verified campus student or borrower record",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "nim": { "type": "string", "maxLength": 32 },
+        "faculty": { "type": "string", "maxLength": 100 },
+        "studyProgram": { "type": "string", "maxLength": 100 },
+        "verified": { "type": "boolean" },
+        "activeLoansCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "nim", "faculty", "studyProgram", "verified", "activeLoansCount", "createdAt", "updatedAt"]
+    },
+    "TransactionLog": {
+      "title": "TransactionLog",
+      "description": "Real-time audit trail entry for check-out, check-in, penalty, RFID, or service",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventCode": { "type": "string", "maxLength": 24 },
+        "trxCode": { "type": "string", "maxLength": 40 },
+        "eventType": { "type": "string", "enum": ["checkout", "checkin", "penalty", "rfid", "service"] },
+        "assetCode": { "type": "string", "maxLength": 24 },
+        "laptopModel": { "type": "string", "maxLength": 120 },
+        "borrowerName": { "type": "string", "maxLength": 100 },
+        "borrowerInfo": { "type": "string", "maxLength": 140 },
+        "staffName": { "type": "string", "maxLength": 100 },
+        "conditionNote": { "type": "string", "maxLength": 240 },
+        "timeLabel": { "type": "string", "maxLength": 40 },
+        "dateKey": { "type": "string", "maxLength": 20 },
+        "durationStatus": { "type": "string", "maxLength": 80 },
+        "fineAmount": { "type": "number" },
+        "fineStatus": { "type": "string", "maxLength": 40 },
+        "checkpointInfo": { "type": "string", "maxLength": 120 },
+        "signalInfo": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "eventCode",
+        "trxCode",
+        "eventType",
+        "assetCode",
+        "laptopModel",
+        "borrowerName",
+        "borrowerInfo",
+        "staffName",
+        "conditionNote",
+        "timeLabel",
+        "dateKey",
+        "fineAmount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "IncidentReport": {
+      "title": "IncidentReport",
+      "description": "Berita Acara Kerusakan dan Kehilangan BMN",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "baNumber": { "type": "string", "maxLength": 40 },
+        "assetCode": { "type": "string", "maxLength": 24 },
+        "laptopModel": { "type": "string", "maxLength": 120 },
+        "borrowerName": { "type": "string", "maxLength": 100 },
+        "incidentType": { "type": "string", "enum": ["kerusakan", "hilang", "klaim_garansi"] },
+        "description": { "type": "string", "maxLength": 500 },
+        "estimatedCost": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "diproses", "selesai"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "baNumber",
+        "assetCode",
+        "laptopModel",
+        "borrowerName",
+        "incidentType",
+        "description",
+        "estimatedCost",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated TIK staff profile and workspace seed state"
+    },
+    "/laptops/{laptopId}": {
+      "schema": { "$ref": "#/entities/LaptopAsset" },
+      "description": "Campus laptop assets managed by authenticated staff"
+    },
+    "/borrowers/{borrowerId}": {
+      "schema": { "$ref": "#/entities/Borrower" },
+      "description": "Verified student borrowers registered by staff"
+    },
+    "/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/TransactionLog" },
+      "description": "Audit trail and rental transaction logs"
+    },
+    "/incidents/{incidentId}": {
+      "schema": { "$ref": "#/entities/IncidentReport" },
+      "description": "Berita Acara damage and loss reports"
+    }
+  }
+}

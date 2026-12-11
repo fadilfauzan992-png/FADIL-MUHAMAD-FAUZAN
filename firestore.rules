@@ -1,0 +1,319 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Global Primitives
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'fadil.10825002@mahasiswa.unikom.ac.id' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidSpecs(specs) {
+      return specs is list &&
+        specs.size() <= 6 &&
+        (specs.size() == 0 || (specs[0] is string && specs[0].size() > 0 && specs[0].size() <= 60));
+    }
+
+    // 3. Entity Validation Blueprints (No existing() or diff() inside!)
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'shift', 'seeded', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'role', 'shift', 'seeded', 'createdAt', 'updatedAt']) &&
+        data.uid is string && data.uid == userId && data.uid.size() <= 128 &&
+        data.displayName is string && data.displayName.size() > 0 && data.displayName.size() <= 120 &&
+        data.role is string && data.role == 'staff' &&
+        data.shift is string && data.shift.size() > 0 && data.shift.size() <= 80 &&
+        data.seeded is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidLaptopAsset(data) {
+      return data.keys().hasAll([
+          'ownerId', 'assetCode', 'model', 'series', 'location',
+          'category', 'specs', 'status', 'conditionLabel', 'batteryHealth',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'assetCode', 'model', 'series', 'location',
+          'category', 'specs', 'status', 'conditionLabel', 'batteryHealth',
+          'borrowerName', 'borrowerNim', 'borrowerFaculty', 'borrowDuration',
+          'dueDateText', 'maintenanceNote', 'imageUrl', 'createdAt', 'updatedAt'
+        ]) &&
+        data.ownerId is string && data.ownerId.size() > 0 && data.ownerId.size() <= 128 &&
+        data.assetCode is string && data.assetCode.size() >= 5 && data.assetCode.size() <= 24 && data.assetCode.matches('^#LAP-[0-9]{3,5}$') &&
+        data.model is string && data.model.size() > 0 && data.model.size() <= 120 &&
+        data.series is string && data.series.size() > 0 && data.series.size() <= 80 &&
+        data.location is string && data.location.size() > 0 && data.location.size() <= 120 &&
+        data.category is string && data.category.size() > 0 && data.category.size() <= 60 &&
+        isValidSpecs(data.specs) &&
+        data.status in ['tersedia', 'dipinjam', 'maintenance'] &&
+        data.conditionLabel is string && data.conditionLabel.size() > 0 && data.conditionLabel.size() <= 120 &&
+        data.batteryHealth is number && data.batteryHealth >= 0 && data.batteryHealth <= 100 &&
+        (!('borrowerName' in data) || (data.borrowerName is string && data.borrowerName.size() <= 100)) &&
+        (!('borrowerNim' in data) || (data.borrowerNim is string && data.borrowerNim.size() <= 40)) &&
+        (!('borrowerFaculty' in data) || (data.borrowerFaculty is string && data.borrowerFaculty.size() <= 80)) &&
+        (!('borrowDuration' in data) || (data.borrowDuration is string && data.borrowDuration.size() <= 40)) &&
+        (!('dueDateText' in data) || (data.dueDateText is string && data.dueDateText.size() <= 60)) &&
+        (!('maintenanceNote' in data) || (data.maintenanceNote is string && data.maintenanceNote.size() <= 280)) &&
+        (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 600)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBorrower(data) {
+      return data.keys().hasAll([
+          'ownerId', 'name', 'nim', 'faculty', 'studyProgram',
+          'verified', 'activeLoansCount', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'name', 'nim', 'faculty', 'studyProgram',
+          'verified', 'activeLoansCount', 'createdAt', 'updatedAt'
+        ]) &&
+        data.ownerId is string && data.ownerId.size() > 0 && data.ownerId.size() <= 128 &&
+        data.name is string && data.name.size() > 0 && data.name.size() <= 100 &&
+        data.nim is string && data.nim.size() > 0 && data.nim.size() <= 32 &&
+        data.faculty is string && data.faculty.size() > 0 && data.faculty.size() <= 100 &&
+        data.studyProgram is string && data.studyProgram.size() > 0 && data.studyProgram.size() <= 100 &&
+        data.verified is bool &&
+        data.activeLoansCount is number && data.activeLoansCount >= 0 && data.activeLoansCount <= 20 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidTransactionLog(data) {
+      return data.keys().hasAll([
+          'ownerId', 'eventCode', 'trxCode', 'eventType', 'assetCode',
+          'laptopModel', 'borrowerName', 'borrowerInfo', 'staffName',
+          'conditionNote', 'timeLabel', 'dateKey', 'fineAmount',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'eventCode', 'trxCode', 'eventType', 'assetCode',
+          'laptopModel', 'borrowerName', 'borrowerInfo', 'staffName',
+          'conditionNote', 'timeLabel', 'dateKey', 'durationStatus',
+          'fineAmount', 'fineStatus', 'checkpointInfo', 'signalInfo',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.ownerId is string && data.ownerId.size() > 0 && data.ownerId.size() <= 128 &&
+        data.eventCode is string && data.eventCode.size() > 0 && data.eventCode.size() <= 24 &&
+        data.trxCode is string && data.trxCode.size() > 0 && data.trxCode.size() <= 40 &&
+        data.eventType in ['checkout', 'checkin', 'penalty', 'rfid', 'service'] &&
+        data.assetCode is string && data.assetCode.size() > 0 && data.assetCode.size() <= 24 &&
+        data.laptopModel is string && data.laptopModel.size() > 0 && data.laptopModel.size() <= 120 &&
+        data.borrowerName is string && data.borrowerName.size() > 0 && data.borrowerName.size() <= 100 &&
+        data.borrowerInfo is string && data.borrowerInfo.size() > 0 && data.borrowerInfo.size() <= 140 &&
+        data.staffName is string && data.staffName.size() > 0 && data.staffName.size() <= 100 &&
+        data.conditionNote is string && data.conditionNote.size() > 0 && data.conditionNote.size() <= 240 &&
+        data.timeLabel is string && data.timeLabel.size() > 0 && data.timeLabel.size() <= 40 &&
+        data.dateKey is string && data.dateKey.size() > 0 && data.dateKey.size() <= 20 &&
+        (!('durationStatus' in data) || (data.durationStatus is string && data.durationStatus.size() <= 80)) &&
+        data.fineAmount is number && data.fineAmount >= 0 && data.fineAmount <= 50000000 &&
+        (!('fineStatus' in data) || (data.fineStatus is string && data.fineStatus.size() <= 40)) &&
+        (!('checkpointInfo' in data) || (data.checkpointInfo is string && data.checkpointInfo.size() <= 120)) &&
+        (!('signalInfo' in data) || (data.signalInfo is string && data.signalInfo.size() <= 80)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidIncidentReport(data) {
+      return data.keys().hasAll([
+          'ownerId', 'baNumber', 'assetCode', 'laptopModel', 'borrowerName',
+          'incidentType', 'description', 'estimatedCost', 'status',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'baNumber', 'assetCode', 'laptopModel', 'borrowerName',
+          'incidentType', 'description', 'estimatedCost', 'status',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.ownerId is string && data.ownerId.size() > 0 && data.ownerId.size() <= 128 &&
+        data.baNumber is string && data.baNumber.size() > 0 && data.baNumber.size() <= 40 &&
+        data.assetCode is string && data.assetCode.size() > 0 && data.assetCode.size() <= 24 &&
+        data.laptopModel is string && data.laptopModel.size() > 0 && data.laptopModel.size() <= 120 &&
+        data.borrowerName is string && data.borrowerName.size() > 0 && data.borrowerName.size() <= 100 &&
+        data.incidentType in ['kerusakan', 'hilang', 'klaim_garansi'] &&
+        data.description is string && data.description.size() > 0 && data.description.size() <= 500 &&
+        data.estimatedCost is number && data.estimatedCost >= 0 && data.estimatedCost <= 100000000 &&
+        data.status in ['draft', 'diproses', 'selesai'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // 4. Collection Rules
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().role == existing().role &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            isOwner(userId) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'shift', 'seeded', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    match /laptops/{laptopId} {
+      allow get: if isValidId(laptopId) && isVerifiedUser() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow create: if isValidId(laptopId) &&
+        isVerifiedUser() &&
+        isValidLaptopAsset(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(laptopId) &&
+        isVerifiedUser() &&
+        isValidLaptopAsset(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            existing().ownerId == request.auth.uid &&
+            (
+              // Action: Checkout / Loan to student
+              (incoming().status == 'dipinjam' && incoming().diff(existing()).affectedKeys().hasOnly([
+                'status', 'borrowerName', 'borrowerNim', 'borrowerFaculty', 'borrowDuration', 'dueDateText', 'updatedAt'
+              ])) ||
+              // Action: Return / Check-in or Maintenance Update
+              (incoming().diff(existing()).affectedKeys().hasOnly([
+                'status', 'conditionLabel', 'batteryHealth', 'borrowerName', 'borrowerNim',
+                'borrowerFaculty', 'borrowDuration', 'dueDateText', 'maintenanceNote', 'updatedAt'
+              ])) ||
+              // Action: Master Detail Edit
+              (incoming().diff(existing()).affectedKeys().hasOnly([
+                'model', 'series', 'location', 'category', 'specs', 'conditionLabel', 'batteryHealth', 'updatedAt'
+              ]))
+            )
+          )
+        );
+      allow delete: if isValidId(laptopId) && isVerifiedUser() && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    match /borrowers/{borrowerId} {
+      allow get: if isValidId(borrowerId) && isVerifiedUser() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow create: if isValidId(borrowerId) &&
+        isVerifiedUser() &&
+        isValidBorrower(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(borrowerId) &&
+        isVerifiedUser() &&
+        isValidBorrower(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            existing().ownerId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'faculty', 'studyProgram', 'verified', 'activeLoansCount', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(borrowerId) && isVerifiedUser() && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    match /transactions/{transactionId} {
+      allow get: if isValidId(transactionId) && isVerifiedUser() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow create: if isValidId(transactionId) &&
+        isVerifiedUser() &&
+        isValidTransactionLog(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(transactionId) &&
+        isVerifiedUser() &&
+        isValidTransactionLog(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            existing().ownerId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'fineStatus', 'conditionNote', 'durationStatus', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(transactionId) && isVerifiedUser() && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    match /incidents/{incidentId} {
+      allow get: if isValidId(incidentId) && isVerifiedUser() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow create: if isValidId(incidentId) &&
+        isVerifiedUser() &&
+        isValidIncidentReport(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(incidentId) &&
+        isVerifiedUser() &&
+        isValidIncidentReport(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            existing().ownerId == request.auth.uid &&
+            existing().status != 'selesai' &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'description', 'estimatedCost', 'status', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(incidentId) && isVerifiedUser() && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+  }
+}
